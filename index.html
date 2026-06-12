@@ -7,12 +7,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <style>
         :root {
-            --bg-color: #0a0f1d;
-            --card-bg: rgba(16, 24, 48, 0.45);
-            --border-color: rgba(0, 242, 254, 0.2);
+            --bg-color: #060913;
+            --card-bg: rgba(10, 17, 34, 0.7);
+            --border-color: rgba(0, 242, 254, 0.15);
             --primary: #00f2fe;
             --secondary: #4facfe;
             --accent: #9b51e0;
+            --success: #00ff87;
             --text-main: #e2e8f0;
             --text-muted: #94a3b8;
             --glow: 0 0 15px rgba(0, 242, 254, 0.4);
@@ -29,64 +30,66 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(79, 172, 254, 0.08) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(155, 81, 224, 0.08) 0px, transparent 50%);
-            background-attachment: fixed;
+            position: relative;
+            min-height: 100vh;
         }
 
-        /* Ambient animated background grid */
-        body::before {
-            content: "";
+        /* Background Canvas */
+        #network-canvas {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
-            background-size: 40px 40px;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: -1;
+            pointer-events: none;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 2rem 1rem;
+            position: relative;
+            z-index: 1;
         }
 
-        /* Glassmorphism utility */
+        /* High-end Glassmorphism */
         .glass-panel {
             background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            transition: all 0.3s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-panel:hover {
-            border-color: rgba(0, 242, 254, 0.4);
-            box-shadow: 0 8px 32px 0 rgba(0, 242, 254, 0.1), var(--glow);
-            transform: translateY(-2px);
+            border-color: rgba(0, 242, 254, 0.5);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15), 0 10px 40px rgba(0,0,0,0.6);
+            transform: translateY(-4px);
         }
 
         /* Header / Hero Section */
         header {
             display: grid;
-            grid-template-columns: 2fr 1fr;
+            grid-template-columns: 1.8fr 1.2fr;
             gap: 2rem;
             margin-bottom: 3rem;
-            align-items: center;
+            align-items: stretch;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 992px) {
             header { grid-template-columns: 1fr; }
-            .hero-right { display: none; }
         }
 
         .hero-left {
             padding: 3rem;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .hero-left::after {
@@ -98,23 +101,24 @@
 
         .badge {
             display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: rgba(0, 242, 254, 0.1);
+            padding: 0.35rem 0.85rem;
+            background: rgba(0, 242, 254, 0.08);
             border: 1px solid var(--primary);
             color: var(--primary);
             border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
+            font-size: 0.75rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            text-shadow: var(--glow);
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            align-self: flex-start;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
         }
 
         h1 {
             font-size: 3.5rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            background: linear-gradient(135deg, #ffffff 40%, var(--primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: -1px;
@@ -123,23 +127,24 @@
         }
 
         h2 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: var(--secondary);
             font-weight: 400;
             margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
         }
 
         .summary-text {
             color: var(--text-muted);
-            line-height: 1.6;
+            line-height: 1.7;
             font-size: 1.05rem;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
         }
 
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
         }
 
         .contact-item {
@@ -160,43 +165,156 @@
             color: var(--primary);
         }
 
-        /* Matrix/Tech Terminal Widget */
+        /* Terminal Widget */
         .terminal-widget {
             padding: 1.5rem;
             font-family: 'Courier New', Courier, monospace;
-            height: 320px;
             display: flex;
             flex-direction: column;
+            min-height: 350px;
         }
 
         .terminal-header {
             display: flex;
-            gap: 6px;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
-        .circle {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
         }
 
+        .circle { width: 10px; height: 10px; border-radius: 50%; }
         .r { background: #ff5f56; }
         .y { background: #ffbd2e; }
         .g { background: #27c93f; }
+        
+        .terminal-title {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
         .terminal-body {
             flex-grow: 1;
-            font-size: 0.85rem;
-            color: #39ff14;
-            overflow-y: auto;
-            line-height: 1.4;
+            font-size: 0.82rem;
+            color: var(--success);
+            overflow-y: hidden;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
         }
 
-        /* Main Dashboard Grid Layout */
+        /* Dynamic Network Map Diagram Hardware Engine */
+        .live-topology-card {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .topology-engine {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .topo-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 2;
+            background: #0b1226;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            width: 110px;
+        }
+
+        .topo-node i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .topo-node.fw i { color: #ff4757; }
+        .topo-node.fw { border-color: rgba(255, 71, 87, 0.3); }
+
+        .topo-node span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        /* Animated Fiber Cables */
+        .fiber-cable {
+            position: absolute;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.5);
+            z-index: 1;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .cable-left { left: 110px; width: calc(50% - 165px); }
+        .cable-right { right: 110px; width: calc(50% - 165px); }
+
+        /* Passing Laser Packet Effect */
+        .laser-packet {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 30px;
+            background: linear-gradient(90deg, transparent, var(--primary), #fff, var(--primary), transparent);
+            animation: flowForward 2s infinite linear;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .cable-right .laser-packet {
+            background: linear-gradient(90deg, transparent, var(--success), #fff, var(--success), transparent);
+            animation: flowForward 2.5s infinite linear;
+            box-shadow: 0 0 10px var(--success);
+        }
+
+        @keyframes flowForward {
+            0% { left: -30px; }
+            100% { left: 100%; }
+        }
+
+        /* Pulse indicators for firewalls */
+        .pulse-light {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--success);
+            animation: blink 1s alternate infinite;
+        }
+        .fw .pulse-light {
+            background-color: #ff4757;
+            box-shadow: 0 0 8px #ff4757;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* Layout Grid split components */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: 1fr 2fr;
+            grid-template-columns: 1fr 1.8fr;
             gap: 2rem;
         }
 
@@ -205,7 +323,7 @@
         }
 
         .section-title {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 1.5rem;
@@ -213,127 +331,86 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding-bottom: 0.6rem;
         }
 
-        .section-title i {
-            color: var(--accent);
-        }
+        .section-title i { color: var(--secondary); }
 
-        /* Left Column: Skills & Certs */
-        .left-col {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .skill-box {
-            padding: 1.5rem;
-        }
-
-        .skill-category {
-            margin-bottom: 1.25rem;
-        }
-
-        .skill-category h4 {
-            color: var(--secondary);
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
+        /* Left Side Panels */
+        .left-col { display: flex; flex-direction: column; gap: 2rem; }
+        .skill-box { padding: 1.75rem; }
+        .skill-category { margin-bottom: 1.5rem; }
+        .skill-category h4 { color: var(--secondary); margin-bottom: 0.6rem; font-size: 0.95rem; font-weight: 600; }
+        
+        .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .tag {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.1);
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
             color: var(--text-main);
+            transition: all 0.2s;
         }
-
         .tag-hot {
-            border-color: rgba(0, 242, 254, 0.4);
-            background: rgba(0, 242, 254, 0.05);
+            border-color: rgba(0, 242, 254, 0.35);
+            background: rgba(0, 242, 254, 0.04);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.05);
+        }
+        .tag:hover {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.08);
+            transform: scale(1.03);
         }
 
-        /* Timeline / Experience */
-        .right-col {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .experience-box {
-            padding: 2rem;
-        }
-
+        /* Right Side Panels (Timeline Engine) */
+        .right-col { display: flex; flex-direction: column; gap: 2rem; }
+        .experience-box { padding: 2.2rem; }
+        
         .timeline {
             position: relative;
-            padding-left: 1.5rem;
-            border-left: 2px solid rgba(255,255,255,0.05);
+            padding-left: 1.75rem;
+            border-left: 2px solid rgba(255,255,255,0.06);
         }
 
-        .timeline-item {
-            position: relative;
-            margin-bottom: 2.5rem;
-        }
-
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
+        .timeline-item { position: relative; margin-bottom: 2.5rem; }
+        .timeline-item:last-child { margin-bottom: 0; }
 
         .timeline-dot {
             position: absolute;
-            left: calc(-1.5rem - 6px);
+            left: calc(-1.75rem - 6px);
             top: 4px;
             width: 10px;
             height: 10px;
             border-radius: 50%;
             background: var(--primary);
             box-shadow: var(--glow);
-            border: 2px solid var(--bg-color);
+            border: 2px solid #060913;
         }
 
         .time-period {
             font-size: 0.8rem;
             color: var(--primary);
-            font-weight: bold;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
-        .job-title {
-            font-size: 1.25rem;
-            color: #fff;
-            font-weight: 600;
-        }
-
-        .company {
-            font-size: 0.95rem;
-            color: var(--secondary);
-            margin-bottom: 1rem;
-        }
-
-        .job-details {
-            list-style-type: none;
-        }
-
+        .job-title { font-size: 1.3rem; color: #fff; font-weight: 600; }
+        .company { font-size: 0.95rem; color: var(--secondary); margin-bottom: 1.25rem; }
+        
+        .job-details { list-style-type: none; }
         .job-details li {
             color: var(--text-muted);
             font-size: 0.92rem;
-            line-height: 1.5;
-            margin-bottom: 0.6rem;
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
             position: relative;
-            padding-left: 1.2rem;
+            padding-left: 1.25rem;
         }
-
         .job-details li::before {
             content: "▹";
             position: absolute;
@@ -341,51 +418,36 @@
             color: var(--primary);
         }
 
-        /* Certifications grid overlay layout */
-        .cert-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        @media(max-width: 576px){
-            .cert-grid { grid-template-columns: 1fr; }
-        }
+        /* Credentials Grid Modules */
+        .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media(max-width: 576px){ .cert-grid { grid-template-columns: 1fr; } }
 
         .cert-card {
-            padding: 1rem;
+            padding: 1.1rem;
             background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             gap: 1rem;
         }
-
-        .cert-card i {
-            font-size: 1.5rem;
-            color: var(--primary);
-        }
-
-        .cert-info h5 {
-            color: #fff;
-            font-size: 0.9rem;
-        }
-        .cert-info p {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
+        .cert-card i { font-size: 1.5rem; color: var(--primary); text-shadow: var(--glow); }
+        .cert-info h5 { color: #fff; font-size: 0.9rem; font-weight: 600; }
+        .cert-info p { color: var(--text-muted); font-size: 0.78rem; }
 
         footer {
             text-align: center;
-            margin-top: 4rem;
-            padding: 2rem;
+            margin-top: 5rem;
+            padding: 2.5rem;
             color: var(--text-muted);
             font-size: 0.85rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.06);
         }
     </style>
 </head>
 <body>
+
+    <canvas id="network-canvas"></canvas>
 
     <div class="container">
         
@@ -395,82 +457,111 @@
                 <h1>R. Devan Raj</h1>
                 <h2>Senior Network Security Engineer</h2>
                 <p class="summary-text">
-                    Analytical and highly targeted Network Security Engineer with over 9 years of comprehensive experience architecture-mapping, hardening, and deploying core enterprise infrastructure frameworks. Specialized in high-availability enterprise environments, hybrid datacenter routing architectures, and fine-grain edge firewalls.
+                    Analytical and highly targeted Network Security Engineer with over 9 years of comprehensive experience architecture-mapping, hardening, and deploying core enterprise infrastructure frameworks[cite: 7]. Specialized in high-availability enterprise environments, hybrid datacenter routing architectures, and fine-grain edge firewalls[cite: 13, 21, 32].
                 </p>
                 <div class="contact-grid">
                     <a href="mailto:devanraj2012@gmail.com" class="contact-item">
-                        <i class="fa-solid fa-envelope"></i> devanraj2012@gmail.com
+                        <i class="fa-solid fa-envelope"></i> devanraj2012@gmail.com [cite: 6]
                     </a>
                     <a href="tel:+919791865142" class="contact-item">
-                        <i class="fa-solid fa-phone"></i> +91 9791865142
+                        <i class="fa-solid fa-phone"></i> +91 9791865142 [cite: 6]
                     </a>
                     <span class="contact-item">
-                        <i class="fa-solid fa-location-dot"></i> Chennai, India
+                        <i class="fa-solid fa-location-dot"></i> Chennai, India [cite: 3, 93]
                     </span>
                     <a href="https://linkedin.com/in/Devanraj" target="_blank" class="contact-item">
-                        <i class="fa-brands fa-linkedin"></i> linkedin/Devanraj
+                        <i class="fa-brands fa-linkedin"></i> linkedin/Devanraj [cite: 5]
                     </a>
                 </div>
             </div>
 
-            <div class="glass-panel hero-right terminal-widget">
+            <div class="glass-panel terminal-widget">
                 <div class="terminal-header">
-                    <div class="circle r"></div>
-                    <div class="circle y"></div>
-                    <div class="circle g"></div>
+                    <div class="terminal-dots">
+                        <div class="circle r"></div>
+                        <div class="circle y"></div>
+                        <div class="circle g"></div>
+                    </div>
+                    <div class="terminal-title">Live Engine Script Engine</div>
                 </div>
-                <div class="terminal-body" id="terminal-logs">
+                <div class="terminal-body" id="live-terminal">
                     </div>
             </div>
         </header>
 
+        <div class="glass-panel live-topology-card">
+            <h3 class="section-title"><i class="fa-solid fa-network-wired"></i> Live Hardware Simulation Pipeline</h3>
+            <div class="topology-engine">
+                <div class="topo-node">
+                    <i class="fa-solid fa-server"></i>
+                    <span>Comcast Core</span> [cite: 8, 11]
+                    <div class="pulse-light"></div>
+                </div>
+                <div class="fiber-cable cable-left">
+                    <div class="laser-packet"></div>
+                </div>
+                <div class="topo-node fw">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>FortiGate 120G</span> [cite: 68]
+                    <div class="pulse-light"></div>
+                </div>
+                <div class="fiber-cable cable-right">
+                    <div class="laser-packet"></div>
+                </div>
+                <div class="topo-node">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>SASE VDOM Edge</span> [cite: 21]
+                    <div class="pulse-light"></div>
+                </div>
+            </div>
+        </div>
+
         <div class="dashboard-grid">
             
             <div class="left-col">
-                
                 <div class="glass-panel skill-box">
                     <h3 class="section-title"><i class="fa-solid fa-layer-group"></i> Core Tech Stack</h3>
                     
                     <div class="skill-category">
                         <h4>Network Edge Protection</h4>
                         <div class="tags">
-                            <span class="tag tag-hot">FortiGate (80F/120G)</span>
-                            <span class="tag tag-hot">Palo Alto (PA-500)</span>
-                            <span class="tag">Cisco ASA</span>
-                            <span class="tag">Juniper SRX</span>
-                            <span class="tag">Panorama</span>
+                            <span class="tag tag-hot">FortiGate (80F/120G)</span> [cite: 15, 68]
+                            <span class="tag tag-hot">Palo Alto (PA-500)</span> [cite: 32, 68]
+                            <span class="tag">Cisco ASA</span> [cite: 32, 68]
+                            <span class="tag">Juniper SRX</span> [cite: 68]
+                            <span class="tag">Panorama</span> [cite: 68]
                         </div>
                     </div>
 
                     <div class="skill-category">
                         <h4>Core Routing & Switching</h4>
                         <div class="tags">
-                            <span class="tag tag-hot">BGP / OSPF / EIGRP</span>
-                            <span class="tag">Cisco ASR 1000/ISR</span>
-                            <span class="tag">Nexus N9k</span>
-                            <span class="tag">VLAN/SD-WAN</span>
-                            <span class="tag">VRRP/HSRP</span>
+                            <span class="tag tag-hot">BGP / OSPF / EIGRP</span> [cite: 15, 58]
+                            <span class="tag">Cisco ASR 1000/ISR</span> [cite: 58]
+                            <span class="tag">Nexus N9k</span> [cite: 62]
+                            <span class="tag">VLAN/SD-WAN</span> [cite: 15, 25, 64]
+                            <span class="tag">VRRP/HSRP</span> [cite: 64]
                         </div>
                     </div>
 
                     <div class="skill-category">
                         <h4>Secure Architecture & Tunnels</h4>
                         <div class="tags">
-                            <span class="tag tag-hot">IPsec Site-to-Site</span>
-                            <span class="tag">SSL VPN / GlobalProtect</span>
-                            <span class="tag">Zscaler (ZIA/ZPA)</span>
-                            <span class="tag">SASE VDOMs</span>
-                            <span class="tag">FortiManager</span>
+                            <span class="tag tag-hot">IPsec Site-to-Site</span> [cite: 15, 18, 35, 69]
+                            <span class="tag">SSL VPN / GlobalProtect</span> [cite: 15, 69]
+                            <span class="tag">Zscaler (ZIA/ZPA)</span> [cite: 54, 68]
+                            <span class="tag">SASE VDOMs</span> [cite: 21]
+                            <span class="tag">FortiManager</span> [cite: 17]
                         </div>
                     </div>
 
                     <div class="skill-category">
                         <h4>Automation & Tools</h4>
                         <div class="tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Ansible</span>
-                            <span class="tag">JIRA / ServiceNow</span>
-                            <span class="tag">Splunk / Solarwinds</span>
+                            <span class="tag">Python</span> [cite: 79]
+                            <span class="tag">Ansible</span> [cite: 79]
+                            <span class="tag">JIRA / ServiceNow</span> [cite: 14, 73]
+                            <span class="tag">Splunk / Solarwinds</span> [cite: 73]
                         </div>
                     </div>
                 </div>
@@ -481,28 +572,28 @@
                         <div class="cert-card">
                             <i class="fa-solid fa-shield-halved"></i>
                             <div class="cert-info">
-                                <h5>CCNP Security</h5>
+                                <h5>CCNP Security</h5> [cite: 8, 77]
                                 <p>Cisco Systems</p>
                             </div>
                         </div>
                         <div class="cert-card">
                             <i class="fa-solid fa-network-wired"></i>
                             <div class="cert-info">
-                                <h5>CCNP R&S</h5>
+                                <h5>CCNP R&S</h5> [cite: 8, 76]
                                 <p>Cisco Systems</p>
                             </div>
                         </div>
                         <div class="cert-card">
                             <i class="fa-solid fa-circle-check"></i>
                             <div class="cert-info">
-                                <h5>CCNA</h5>
+                                <h5>CCNA</h5> [cite: 8, 76]
                                 <p>Cisco Systems</p>
                             </div>
                         </div>
                         <div class="cert-card">
                             <i class="fa-brands fa-aws"></i>
                             <div class="cert-info">
-                                <h5>AWS Solutions Architect</h5>
+                                <h5>AWS Solutions Architect</h5> [cite: 78]
                                 <p>Assoc. Knowledge Core</p>
                             </div>
                         </div>
@@ -512,55 +603,53 @@
                 <div class="glass-panel skill-box">
                     <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
                     <div style="padding-left:0.5rem">
-                        <h4 style="color:#fff; font-size:1rem; font-weight:600;">B.Tech — Electronics & Communication</h4>
-                        <p style="color:var(--text-muted); font-size:0.9rem;">Periyar Maniammai University • 72.2%</p>
+                        <h4 style="color:#fff; font-size:1rem; font-weight:600;">B.Tech — Electronics & Communication</h4> [cite: 81]
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-top: 0.2rem;">Periyar Maniammai University • 72.2% [cite: 81]</p>
                     </div>
                 </div>
-
             </div>
 
             <div class="right-col">
                 <div class="glass-panel experience-box">
                     <h3 class="section-title"><i class="fa-solid fa-briefcase"></i> Production Experience Pipeline</h3>
-                    
                     <div class="timeline">
                         
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <div class="time-period">Apr 2025 - Present</div>
-                            <div class="job-title">Network Engineer III</div>
-                            <div class="company">Comcast India Engineering Center | LLP</div>
+                            <div class="time-period">Apr 2025 - Present</div> [cite: 12]
+                            <div class="job-title">Network Engineer III</div> [cite: 10]
+                            <div class="company">Comcast India Engineering Center | LLP</div> [cite: 11]
                             <ul class="job-details">
-                                <li>Directly managing configuration pipeline matrices for FortiGate firewalls: L3 ports, complex VIP mappings, SD-WAN optimization routes, and highly responsive BGP advertisement policies.</li>
-                                <li>Successfully closed over 750 high-tier structural changes and customer edge escalations tracked natively within JIRA infrastructure.</li>
-                                <li>Pioneered programmatic deployment of policy adjustments, routing scripts, and global rule pushes leveraging centralized FortiManager scripts daily.</li>
-                                <li>Constructed redundant IPsec dynamic tunnels to external Nokia 7750 edge routers to secure active MPLS and high-capacity DIA backhauls.</li>
-                                <li>Designed and standard-set internal Level 1 and Level 2 incident response SOPs to radically minimize global site isolation and down-cycle risks.</li>
+                                <li>Directly managing configuration pipeline matrices for FortiGate firewalls: L3 ports, complex VIP mappings, SD-WAN optimization routes, and highly responsive BGP advertisement policies[cite: 15].</li>
+                                <li>Successfully closed over 750 high-tier structural changes and customer edge escalations tracked natively within JIRA infrastructure[cite: 14].</li>
+                                <li>Pioneered programmatic deployment of policy adjustments, routing scripts, and global rule pushes leveraging centralized FortiManager scripts daily[cite: 17].</li>
+                                <li>Constructed redundant IPsec dynamic tunnels to external Nokia 7750 edge routers to secure active MPLS and high-capacity DIA backhauls[cite: 18].</li>
+                                <li>Designed and standard-set internal Level 1 and Level 2 incident response SOPs to radically minimize global site isolation and down-cycle risks[cite: 22].</li>
                             </ul>
                         </div>
 
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <div class="time-period">Nov 2020 - Apr 2025</div>
-                            <div class="job-title">Senior Associate (Network Security SME)</div>
-                            <div class="company">Cognizant Technology Solutions — Clients: Kohl’s Corp, Con Edison</div>
+                            <div class="time-period">Nov 2020 - Apr 2025</div> [cite: 29]
+                            <div class="job-title">Senior Associate (Network Security SME)</div> [cite: 26, 30]
+                            <div class="company">Cognizant Technology Solutions — Clients: Kohl’s Corp, Con Edison</div> [cite: 27, 28]
                             <ul class="job-details">
-                                <li>Acted as Subject Matter Expert managing rapid remediation vectors for large-scale production security issues across hybrid infrastructure modules.</li>
-                                <li>Engineered deployment configurations for structural edge elements spanning Cisco ASA and Palo Alto firewall clusters inside high-availability cloud frameworks.</li>
-                                <li>Maintained strict audit procedures including monthly algorithmic ruleset parsing to deprecate shadowed, contradictory, and abandoned rules.</li>
-                                <li>Owned systemic lifecycle management for Enterprise Web Security Service (WSS) parameters and GlobalProtect remote worker segments.</li>
+                                <li>Acted as Subject Matter Expert managing rapid remediation vectors for large-scale production security issues across hybrid infrastructure modules[cite: 30, 31].</li>
+                                <li>Engineered deployment configurations for structural edge elements spanning Cisco ASA and Palo Alto firewall clusters inside high-availability cloud frameworks[cite: 32].</li>
+                                <li>Maintained strict audit procedures including monthly algorithmic ruleset parsing to deprecate shadowed, contradictory, and abandoned rules[cite: 34].</li>
+                                <li>Owned systemic lifecycle management for Enterprise Web Security Service (WSS) parameters and GlobalProtect remote worker segments[cite: 37, 69].</li>
                             </ul>
                         </div>
 
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <div class="time-period">May 2016 - Oct 2020</div>
-                            <div class="job-title">Junior Network Administrator</div>
-                            <div class="company">Manageserve Technologies Pvt Ltd</div>
+                            <div class="time-period">May 2016 - Oct 2020</div> [cite: 45]
+                            <div class="job-title">Junior Network Administrator</div> [cite: 42]
+                            <div class="company">Manageserve Technologies Pvt Ltd</div> [cite: 43]
                             <ul class="job-details">
-                                <li>Maintained network uptime metrics over 40+ multi-regional geographic outposts across the USA, APAC, and European sectors.</li>
-                                <li>Constructed custom fallback patterns with AnyConnect and GRE multi-site configurations.</li>
-                                <li>Received the "Employee of the Quarter" award for excellence in isolating multi-tiered routing link failures and carrier-side ISP disruptions.</li>
+                                <li>Maintained network uptime metrics over 40+ multi-regional geographic outposts across the USA, APAC, and European sectors[cite: 46].</li>
+                                <li>Constructed custom fallback patterns with AnyConnect and GRE multi-site configurations[cite: 46].</li>
+                                <li>Received the "Employee of the Quarter" award for excellence in isolating multi-tiered routing link failures and carrier-side ISP disruptions[cite: 52, 78].</li>
                             </ul>
                         </div>
 
@@ -571,51 +660,165 @@
         </div>
 
         <footer>
-            <p>&copy; 2026 R. Devan Raj Ravichandran. Secured Infrastructure Terminal Prototype Portfolio.</p>
+            <p>&copy; 2026 R. Devan Raj Ravichandran. Secured Infrastructure Terminal Prototype Portfolio[cite: 1, 94].</p>
         </footer>
 
     </div>
 
     <script>
-        const logs = [
-            "Initializing secure connection to DevanRaj_Core...",
-            "Loading certified network parameters...",
-            "SUCCESS: CCIE R&S Core Engine ready.",
-            "SUCCESS: CCNP Security Profiles active.",
-            "Scanning live edge perimeter firewalls... OK",
-            "FortiGate 120G Cluster status: Optimized",
-            "BGP Peer Matrix (Dallas/Chicago): Established",
-            "Active IPsec Crypto Tunnels: 100% Operational",
-            "SD-WAN Policy checks complete. Zero packet loss.",
-            "Parsing latest SOP Documentation updates...",
-            "SYSTEM STATUS: Secure & Available for hiring inputs."
-        ];
+        // --- 1. VECTOR FIBER INTERACTIVE BACKGROUND ---
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
 
-        const terminalBody = document.getElementById("terminal-logs");
-        let lineIndex = 0;
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
 
-        function printLogLine() {
-            if (lineIndex < logs.length) {
-                const p = document.createElement("p");
-                p.style.marginBottom = "6px";
-                
-                if (logs[lineIndex].includes("SUCCESS") || logs[lineIndex].includes("Optimized")) {
-                    p.innerHTML = `<span style="color:#00f2fe">> </span><span style="color:#27c93f">${logs[lineIndex]}</span>`;
-                } else if (logs[lineIndex].includes("Initializing") || logs[lineIndex].includes("Scanning")) {
-                    p.innerHTML = `<span style="color:#00f2fe">> </span><span style="color:#ffbd2e">${logs[lineIndex]}</span>`;
-                } else {
-                    p.innerHTML = `<span style="color:#00f2fe">> </span>${logs[lineIndex]}`;
-                }
-                
-                terminalBody.appendChild(p);
-                terminalBody.scrollTop = terminalBody.scrollHeight;
-                lineIndex++;
-                setTimeout(printLogLine, Math.random() * 800 + 400); // Dynamic staggering
-            }
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const nodes = [];
+        const numNodes = 45;
+
+        for (let i = 0; i < numNodes; i++) {
+            nodes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 2 + 1
+            });
         }
 
-        // Boot-up terminal engine simulation
-        setTimeout(printLogLine, 500);
+        // Simulating packet signals traversing connections
+        let signalProgress = 0;
+
+        function animateBackground() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw lines connecting nodes
+            ctx.strokeStyle = 'rgba(0, 242, 254, 0.04)';
+            ctx.lineWidth = 1;
+            
+            signalProgress += 0.005;
+            if (signalProgress > 1) signalProgress = 0;
+
+            for (let i = 0; i < numNodes; i++) {
+                const n1 = nodes[i];
+                
+                // Move nodes
+                n1.x += n1.vx;
+                n1.y += n1.vy;
+
+                if (n1.x < 0 || n1.x > width) n1.vx *= -1;
+                if (n1.y < 0 || n1.y > height) n1.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(n1.x, n1.y, n1.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(79, 172, 254, 0.3)';
+                ctx.fill();
+
+                for (let j = i + 1; j < numNodes; j++) {
+                    const n2 = nodes[j];
+                    const dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
+
+                    if (dist < 150) {
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${0.15 * (1 - dist / 150)})`;
+                        ctx.beginPath();
+                        ctx.moveTo(n1.x, n1.y);
+                        ctx.lineTo(n2.x, n2.y);
+                        ctx.stroke();
+
+                        // Visual laser packets pulsing over grid cables
+                        if (i % 5 === 0 && dist > 60) {
+                            const pX = n1.x + (n2.x - n1.x) * signalProgress;
+                            const pY = n1.y + (n2.y - n1.y) * signalProgress;
+                            ctx.beginPath();
+                            ctx.arc(pX, pY, 2, 0, Math.PI * 2);
+                            ctx.fillStyle = '#ffffff';
+                            ctx.shadowColor = '#00f2fe';
+                            ctx.shadowBlur = 8;
+                            ctx.fill();
+                            ctx.shadowBlur = 0; // reset
+                        }
+                    }
+                }
+            }
+            requestAnimationFrame(animateBackground);
+        }
+        animateBackground();
+
+
+        // --- 2. INFINITE REAL-TIME NETWORK RE-CONFIGURATION CODE LOG ENGINE ---
+        const terminalCommands = [
+            "core-fw01# config vdom",
+            "core-fw01 (vdom)# edit SASE_Edge_Segment",
+            "current-vdom: SASE_Edge_Segment",
+            "core-fw01 (SASE_Edge_Segment)# config router bgp",
+            "core-fw01 (bgp)# set as 65001",
+            "core-fw01 (bgp)# config neighbor",
+            "core-fw01 (neighbor)# edit 10.244.12.9",
+            "core-fw01 (10.244.12.9)# set remote-as 11421",
+            "core-fw01 (10.244.12.9)# set capability-graceful-restart enable",
+            "core-fw01 (10.244.12.9)# next",
+            "core-fw01 (neighbor)# end",
+            "core-fw01 (bgp)# end",
+            "core-fw01 (SASE_Edge_Segment)# config firewall policy",
+            "core-fw01 (policy)# edit 752",
+            "core-fw01 (752)# set srcintf 'port1-L3'",
+            "core-fw01 (752)# set dstintf 'vdom-link1'",
+            "core-fw01 (752)# set srcaddr 'Internal_Corporate_Net'",
+            "core-fw01 (752)# set dstaddr 'Anyconnect_Pool_Segment'",
+            "core-fw01 (752)# set action accept",
+            "core-fw01 (752)# set utm-status enable",
+            "core-fw01 (752)# set ssl-ssh-profile 'deep-inspection'",
+            "core-fw01 (752)# set av-profile 'default'",
+            "core-fw01 (752)# set webfilter-profile 'corp-compliance'",
+            "core-fw01 (752)# next",
+            "core-fw01 (firewall policy)# end",
+            "Pushing global structural delta matrix using FortiManager...",
+            "Connecting to FortiManager target element [10.12.4.50]... OK",
+            "Synchronizing checksum configs status... verified verified verified",
+            "Executing verification script against local routing table parameters...",
+            "Calculating BGP optimal paths... OSPF adjacencies steady.",
+            "Analyzing active traffic logs with FortiAnalyzer infrastructure...",
+            "STATUS: Security posture hardened. 0 dropped packets detected."
+        ];
+
+        const terminalContainer = document.getElementById('live-terminal');
+        let cmdIdx = 0;
+        const maxLines = 14;
+
+        function streamLiveTerminal() {
+            // Remove top line if the pane fills up to create infinite scrolling
+            if (terminalContainer.children.length > maxLines) {
+                terminalContainer.removeChild(terminalContainer.firstChild);
+            }
+
+            const p = document.createElement('p');
+            p.style.marginBottom = "4px";
+            const lineContent = terminalCommands[cmdIdx];
+
+            // Color-coding elements dynamically for realism
+            if (lineContent.startsWith("comcast")) {
+                p.innerHTML = `<span style="color: var(--secondary)">$</span> <span style="color: #fff">${lineContent}</span>`;
+            } else if (lineContent.includes("OK") || lineContent.includes("verified") || lineContent.includes("STATUS")) {
+                p.innerHTML = `<span style="color: var(--primary)">></span> <span style="color: var(--success)">${lineContent}</span>`;
+            } else {
+                p.innerHTML = `<span style="color: var(--primary)">></span> ${lineContent}`;
+            }
+
+            terminalContainer.appendChild(p);
+            
+            cmdIdx = (cmdIdx + 1) % terminalCommands.length;
+            
+            // Randomize typing delays slightly to simulate live operator execution
+            setTimeout(streamLiveTerminal, Math.random() * 600 + 400);
+        }
+
+        // Start execution string loop
+        setTimeout(streamLiveTerminal, 400);
     </script>
 </body>
 </html>
