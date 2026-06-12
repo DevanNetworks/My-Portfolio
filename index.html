@@ -494,7 +494,7 @@
             <div class="topology-engine">
                 <div class="topo-node">
                     <i class="fa-solid fa-server"></i>
-                    <span>ISP Core</span> [cite: 8, 11]
+                    <span>Comcast Core</span> [cite: 8, 11]
                     <div class="pulse-light"></div>
                 </div>
                 <div class="fiber-cable cable-left">
@@ -801,7 +801,7 @@
             const lineContent = terminalCommands[cmdIdx];
 
             // Color-coding elements dynamically for realism
-            if (lineContent.startsWith("ISP")) {
+            if (lineContent.startsWith("comcast")) {
                 p.innerHTML = `<span style="color: var(--secondary)">$</span> <span style="color: #fff">${lineContent}</span>`;
             } else if (lineContent.includes("OK") || lineContent.includes("verified") || lineContent.includes("STATUS")) {
                 p.innerHTML = `<span style="color: var(--primary)">></span> <span style="color: var(--success)">${lineContent}</span>`;
